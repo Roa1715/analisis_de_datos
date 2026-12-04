@@ -1,11 +1,4 @@
-/**
- * ============================================================================
- * RIWI ASISTENCIA — CONSTRUCCIÓN AUTOMÁTICA DE BD EN GOOGLE SHEETS + FORM
- * ============================================================================
- * Módulo: Análisis de Datos (Semana 01 — Trayecto 2)
- * Cumplimiento Ley 1581 de 2012: 100% datos ficticios (sin cédulas ni teléfonos).
- *
- * CÓMO USAR:
+* CÓMO USAR:
  * 1. Abre una Hoja de cálculo de Google en blanco (https://sheets.new).
  * 2. Ve a: Extensiones › Apps Script.
  * 3. Borra el código de ejemplo, pega TODO este archivo y haz clic en Guardar.
@@ -18,7 +11,8 @@
 function construirBaseDeDatosRiwi() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   ss.rename("Riwi_Asistencia_BD");
-  ss.setSpreadsheetLocale("es_CO");
+  // Se escriben las fórmulas con configuración en_US (inglés, comas) y al final se pasa a es_CO.
+  ss.setSpreadsheetLocale("en_US");
   ss.setSpreadsheetTimeZone("America/Bogota");
 
   // 1. Crear / limpiar las 6 hojas exactas
@@ -125,9 +119,9 @@ function construirBaseDeDatosRiwi() {
   var formulasIJK = [];
   for (var row = 2; row <= datosAsist.length + 1; row++) {
     formulasIJK.push([
-      "=BUSCARX(D" + row + ";Coders!A:A;Coders!C:C)",
-      '=TEXTO(B' + row + ';"dddd")',
-      '=SI(O(E' + row + '="Presente";E' + row + '="Tarde");1;0)'
+      "=XLOOKUP(D" + row + ",Coders!A:A,Coders!C:C)",
+      '=TEXT(B' + row + ',"dddd")',
+      '=IF(OR(E' + row + '="Presente",E' + row + '="Tarde"),1,0)'
     ]);
   }
   shAsist.getRange(2, 9, formulasIJK.length, 3).setFormulas(formulasIJK);
@@ -172,12 +166,12 @@ function construirBaseDeDatosRiwi() {
   ]]).setBackground("#EDF2F7").setFontWeight("bold").setHorizontalAlignment("center");
 
   shKPI.getRange("A4:F4").setFormulas([[
-    "=SUMA(Asistencias!K:K)/CONTARA(Asistencias!A2:A)",
-    '=CONTAR.SI(Asistencias!E2:E;"Presente")/CONTARA(Asistencias!A2:A)',
-    '=PROMEDIO.SI(Asistencias!E:E;"Tarde";Asistencias!G:G)',
-    '=CONTAR.SI(Asistencias!E2:E;"Ausente")',
-    '=CONTAR.SI(B8:B37;">=3")',
-    "=CONTARA(Asistencias!A2:A)"
+    "=SUM(Asistencias!K:K)/COUNTA(Asistencias!A2:A)",
+    '=COUNTIF(Asistencias!E2:E,"Presente")/COUNTA(Asistencias!A2:A)',
+    '=AVERAGEIF(Asistencias!E:E,"Tarde",Asistencias!G:G)',
+    '=COUNTIF(Asistencias!E2:E,"Ausente")',
+    '=COUNTIF(B8:B37,">=3")',
+    "=COUNTA(Asistencias!A2:A)"
   ]]).setFontSize(15).setFontWeight("bold").setFontColor("#1B365D").setHorizontalAlignment("center");
   shKPI.getRange("A4:B4").setNumberFormat("0.0%");
   shKPI.getRange("C4").setNumberFormat("0.0");
@@ -190,12 +184,12 @@ function construirBaseDeDatosRiwi() {
     .setBackground("#D9E1F2").setFontWeight("bold").setFontColor("#1B365D");
 
   shKPI.getRange("A7").setFormula(
-    '=QUERY(Asistencias!A:K;"select D, count(A) where E = 'Ausente' group by D order by count(A) desc label D 'CoderID', count(A) 'Ausencias'";1)'
+    '=QUERY(Asistencias!A:K,"select D, count(A) where E = \'Ausente\' group by D order by count(A) desc label D \'CoderID\', count(A) \'Ausencias\'",1)'
   );
   shKPI.getRange("C7").setValue("Nombre / Clan").setBackground("#1B365D").setFontColor("#FFFFFF").setFontWeight("bold");
   shKPI.getRange("A7:B7").setBackground("#1B365D").setFontColor("#FFFFFF").setFontWeight("bold");
   for (var k = 8; k <= 37; k++) {
-    shKPI.getRange(k, 3).setFormula('=SI(A' + k + '="";"";BUSCARX(A' + k + ';Coders!A:A;Coders!B:B)&" ("&BUSCARX(A' + k + ';Coders!A:A;Coders!C:C)&")")');
+    shKPI.getRange(k, 3).setFormula('=IF(A' + k + '="","",XLOOKUP(A' + k + ',Coders!A:A,Coders!B:B)&" ("&XLOOKUP(A' + k + ',Coders!A:A,Coders!C:C)&")")');
   }
 
   // Formato condicional: resaltar coders con >= 3 ausencias
@@ -219,10 +213,10 @@ function construirBaseDeDatosRiwi() {
   for (var cIdx = 0; cIdx < clanesLista.length; cIdx++) {
     var rr = 8 + cIdx;
     shKPI.getRange(rr, 5).setValue(clanesLista[cIdx]).setFontWeight("bold");
-    shKPI.getRange(rr, 6).setFormula('=SUMAPRODUCTO((Asistencias!$I$2:$I$361=$E' + rr + ')*(DIASEM(Asistencias!$B$2:$B$361;2)=1)*Asistencias!$K$2:$K$361)/SUMAPRODUCTO((Asistencias!$I$2:$I$361=$E' + rr + ')*(DIASEM(Asistencias!$B$2:$B$361;2)=1))');
-    shKPI.getRange(rr, 7).setFormula('=SUMAPRODUCTO((Asistencias!$I$2:$I$361=$E' + rr + ')*(DIASEM(Asistencias!$B$2:$B$361;2)=3)*Asistencias!$K$2:$K$361)/SUMAPRODUCTO((Asistencias!$I$2:$I$361=$E' + rr + ')*(DIASEM(Asistencias!$B$2:$B$361;2)=3))');
-    shKPI.getRange(rr, 8).setFormula('=SUMAPRODUCTO((Asistencias!$I$2:$I$361=$E' + rr + ')*(DIASEM(Asistencias!$B$2:$B$361;2)=5)*Asistencias!$K$2:$K$361)/SUMAPRODUCTO((Asistencias!$I$2:$I$361=$E' + rr + ')*(DIASEM(Asistencias!$B$2:$B$361;2)=5))');
-    shKPI.getRange(rr, 9).setFormula('=CONTAR.SI.CONJUNTO(Asistencias!$I$2:$I$361;$E' + rr + ';Asistencias!$K$2:$K$361;1)/CONTAR.SI(Asistencias!$I$2:$I$361;$E' + rr + ')');
+    shKPI.getRange(rr, 6).setFormula('=SUMPRODUCT((Asistencias!$I$2:$I$361=$E' + rr + ')*(WEEKDAY(Asistencias!$B$2:$B$361,2)=1)*Asistencias!$K$2:$K$361)/SUMPRODUCT((Asistencias!$I$2:$I$361=$E' + rr + ')*(WEEKDAY(Asistencias!$B$2:$B$361,2)=1))');
+    shKPI.getRange(rr, 7).setFormula('=SUMPRODUCT((Asistencias!$I$2:$I$361=$E' + rr + ')*(WEEKDAY(Asistencias!$B$2:$B$361,2)=3)*Asistencias!$K$2:$K$361)/SUMPRODUCT((Asistencias!$I$2:$I$361=$E' + rr + ')*(WEEKDAY(Asistencias!$B$2:$B$361,2)=3))');
+    shKPI.getRange(rr, 8).setFormula('=SUMPRODUCT((Asistencias!$I$2:$I$361=$E' + rr + ')*(WEEKDAY(Asistencias!$B$2:$B$361,2)=5)*Asistencias!$K$2:$K$361)/SUMPRODUCT((Asistencias!$I$2:$I$361=$E' + rr + ')*(WEEKDAY(Asistencias!$B$2:$B$361,2)=5))');
+    shKPI.getRange(rr, 9).setFormula('=COUNTIFS(Asistencias!$I$2:$I$361,$E' + rr + ',Asistencias!$K$2:$K$361,1)/COUNTIF(Asistencias!$I$2:$I$361,$E' + rr + ')');
   }
   shKPI.getRange("F8:I10").setNumberFormat("0.0%");
 
@@ -231,6 +225,9 @@ function construirBaseDeDatosRiwi() {
     hojas[nombre].autoResizeColumns(1, hojas[nombre].getLastColumn());
   });
 
+  SpreadsheetApp.flush();
+  // Ahora sí: Colombia. Google traduce las fórmulas a español y TEXT(...,"dddd") muestra días en español.
+  ss.setSpreadsheetLocale("es_CO");
   SpreadsheetApp.flush();
   Logger.log("¡Base de datos Riwi_Asistencia_BD construida con éxito!");
 }
