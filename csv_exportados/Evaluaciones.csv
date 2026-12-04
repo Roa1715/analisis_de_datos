@@ -1,0 +1,91 @@
+﻿EvalID,CoderID,Fecha,Modulo,Nota
+E001,C001,2026-09-09,Fundamentos Python,3.52
+E002,C001,2026-09-18,Estructuras de Datos,3.35
+E003,C001,2026-09-28,Análisis de Datos,3.18
+E004,C002,2026-09-09,Fundamentos Python,3.97
+E005,C002,2026-09-18,Estructuras de Datos,3.87
+E006,C002,2026-09-28,Análisis de Datos,3.72
+E007,C003,2026-09-09,Fundamentos Python,3.54
+E008,C003,2026-09-18,Estructuras de Datos,3.86
+E009,C003,2026-09-28,Análisis de Datos,3.91
+E010,C004,2026-09-09,Fundamentos Python,2.46
+E011,C004,2026-09-18,Estructuras de Datos,2.47
+E012,C004,2026-09-28,Análisis de Datos,2.51
+E013,C005,2026-09-09,Fundamentos Python,3.98
+E014,C005,2026-09-18,Estructuras de Datos,4.08
+E015,C005,2026-09-28,Análisis de Datos,4.30
+E016,C006,2026-09-09,Fundamentos Python,3.75
+E017,C006,2026-09-18,Estructuras de Datos,3.85
+E018,C006,2026-09-28,Análisis de Datos,3.72
+E019,C007,2026-09-09,Fundamentos Python,3.08
+E020,C007,2026-09-18,Estructuras de Datos,3.04
+E021,C007,2026-09-28,Análisis de Datos,3.18
+E022,C008,2026-09-09,Fundamentos Python,3.53
+E023,C008,2026-09-18,Estructuras de Datos,3.48
+E024,C008,2026-09-28,Análisis de Datos,4.01
+E025,C009,2026-09-09,Fundamentos Python,3.78
+E026,C009,2026-09-18,Estructuras de Datos,3.12
+E027,C009,2026-09-28,Análisis de Datos,3.43
+E028,C010,2026-09-09,Fundamentos Python,3.52
+E029,C010,2026-09-18,Estructuras de Datos,3.78
+E030,C010,2026-09-28,Análisis de Datos,3.48
+E031,C011,2026-09-09,Fundamentos Python,4.06
+E032,C011,2026-09-18,Estructuras de Datos,3.93
+E033,C011,2026-09-28,Análisis de Datos,4.16
+E034,C012,2026-09-09,Fundamentos Python,2.61
+E035,C012,2026-09-18,Estructuras de Datos,2.42
+E036,C012,2026-09-28,Análisis de Datos,2.50
+E037,C013,2026-09-09,Fundamentos Python,3.66
+E038,C013,2026-09-18,Estructuras de Datos,4.21
+E039,C013,2026-09-28,Análisis de Datos,3.94
+E040,C014,2026-09-09,Fundamentos Python,4.69
+E041,C014,2026-09-18,Estructuras de Datos,4.40
+E042,C014,2026-09-28,Análisis de Datos,4.24
+E043,C015,2026-09-09,Fundamentos Python,3.37
+E044,C015,2026-09-18,Estructuras de Datos,4.06
+E045,C015,2026-09-28,Análisis de Datos,3.59
+E046,C016,2026-09-09,Fundamentos Python,4.61
+E047,C016,2026-09-18,Estructuras de Datos,4.68
+E048,C016,2026-09-28,Análisis de Datos,4.25
+E049,C017,2026-09-09,Fundamentos Python,3.05
+E050,C017,2026-09-18,Estructuras de Datos,3.25
+E051,C017,2026-09-28,Análisis de Datos,2.96
+E052,C018,2026-09-09,Fundamentos Python,3.36
+E053,C018,2026-09-18,Estructuras de Datos,3.34
+E054,C018,2026-09-28,Análisis de Datos,3.25
+E055,C019,2026-09-09,Fundamentos Python,3.72
+E056,C019,2026-09-18,Estructuras de Datos,3.59
+E057,C019,2026-09-28,Análisis de Datos,3.78
+E058,C020,2026-09-09,Fundamentos Python,4.47
+E059,C020,2026-09-18,Estructuras de Datos,4.41
+E060,C020,2026-09-28,Análisis de Datos,4.40
+E061,C021,2026-09-09,Fundamentos Python,4.64
+E062,C021,2026-09-18,Estructuras de Datos,5.00
+E063,C021,2026-09-28,Análisis de Datos,4.78
+E064,C022,2026-09-09,Fundamentos Python,3.04
+E065,C022,2026-09-18,Estructuras de Datos,2.66
+E066,C022,2026-09-28,Análisis de Datos,2.63
+E067,C023,2026-09-09,Fundamentos Python,4.60
+E068,C023,2026-09-18,Estructuras de Datos,4.46
+E069,C023,2026-09-28,Análisis de Datos,4.44
+E070,C024,2026-09-09,Fundamentos Python,3.36
+E071,C024,2026-09-18,Estructuras de Datos,3.58
+E072,C024,2026-09-28,Análisis de Datos,3.58
+E073,C025,2026-09-09,Fundamentos Python,3.61
+E074,C025,2026-09-18,Estructuras de Datos,3.78
+E075,C025,2026-09-28,Análisis de Datos,3.85
+E076,C026,2026-09-09,Fundamentos Python,3.69
+E077,C026,2026-09-18,Estructuras de Datos,3.34
+E078,C026,2026-09-28,Análisis de Datos,3.80
+E079,C027,2026-09-09,Fundamentos Python,3.41
+E080,C027,2026-09-18,Estructuras de Datos,3.63
+E081,C027,2026-09-28,Análisis de Datos,3.64
+E082,C028,2026-09-09,Fundamentos Python,4.38
+E083,C028,2026-09-18,Estructuras de Datos,4.22
+E084,C028,2026-09-28,Análisis de Datos,4.11
+E085,C029,2026-09-09,Fundamentos Python,3.86
+E086,C029,2026-09-18,Estructuras de Datos,4.03
+E087,C029,2026-09-28,Análisis de Datos,4.05
+E088,C030,2026-09-09,Fundamentos Python,4.00
+E089,C030,2026-09-18,Estructuras de Datos,4.27
+E090,C030,2026-09-28,Análisis de Datos,4.16
