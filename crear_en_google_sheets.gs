@@ -1,4 +1,4 @@
-* CÓMO USAR:
+/* CÓMO USAR:
  * 1. Abre una Hoja de cálculo de Google en blanco (https://sheets.new).
  * 2. Ve a: Extensiones › Apps Script.
  * 3. Borra el código de ejemplo, pega TODO este archivo y haz clic en Guardar.
